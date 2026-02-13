@@ -2,54 +2,71 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Be My Valentine? 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Be My Valentine?</title>
     <style>
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #ffe6e6;
-            font-family: 'Arial', sans-serif;
-            text-align: center;
-            margin: 0;
-            overflow: hidden;
+        :root { --primary-pink: #ffafbd; --heart-red: #ff4b2b; }
+        body { 
+            background: var(--primary-pink); 
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column; 
+            align-items: center; justify-content: center; 
+            height: 100vh; overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center; color: white;
         }
-        .container {
-            background: white;
-            padding: 50px;
-            border-radius: 20px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        .heart { font-size: 80px; color: var(--heart-red); animation: beat 1s infinite; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        h1 { font-size: 2rem; margin: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .btn-group { display: flex; gap: 20px; position: relative; width: 100%; justify-content: center; }
+        button { 
+            padding: 15px 30px; font-size: 1.2rem; cursor: pointer; 
+            border: none; border-radius: 50px; background: var(--heart-red); 
+            color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s; touch-action: manipulation;
         }
-        h1 { color: #d63031; }
-        .btn {
-            padding: 15px 30px;
-            font-size: 18px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            margin: 10px;
-            transition: 0.3s;
-        }
-        #yesBtn { background-color: #ff7675; color: white; }
-        #noBtn { background-color: #b2bec3; color: white; position: absolute; }
-        #yesBtn:hover { transform: scale(1.1); }
+        #noBtn { position: relative; background: #888; }
+        /* Mobile-specific: prevents button from going off-screen */
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Will you be my Valentine? ❤️</h1>
-        <button class="btn" id="yesBtn" onclick="accept()">Yes</button>
-        <button class="btn" id="noBtn" onmouseover="moveButton()">No</button>
+    <div class="heart">❤️</div>
+    <h1>Will you be my Valentine?</h1>
+    <div class="btn-group">
+        <button id="yesBtn" onclick="celebrate()">Yes!</button>
+        <button id="noBtn">No</button>
     </div>
+
     <script>
-        function accept() { alert("Yay! ❤️ Happy Valentine's Day!"); }
-        function moveButton() {
-            var x = Math.random() * (window.innerWidth - 100);
-            var y = Math.random() * (window.innerHeight - 100);
-            document.getElementById('noBtn').style.left = x + 'px';
-            document.getElementById('noBtn').style.top = y + 'px';
+        const noBtn = document.getElementById('noBtn');
+        
+        const moveButton = (e) => {
+            // Prevent scrolling or double-tap zoom on iOS
+            if (e.type === 'touchstart') e.preventDefault();
+
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        };
+
+        // Listen for both desktop mouse and mobile touch
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton, { passive: false });
+
+        function celebrate() {
+            document.body.innerHTML = `
+                <div class="heart">💖</div>
+                <h1>I knew you'd say yes!</h1>
+                <p>See you on the 14th! 🥰</p>
+            `;
+            // Optional: Add confetti or music here
         }
     </script>
 </body>
